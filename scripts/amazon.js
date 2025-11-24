@@ -4,7 +4,7 @@ import { formatCurrency } from "./utils/money.js";
 
 let productsHTML = "";
 products.forEach((product) => {
-	productsHTML += `<div class="product-container">
+  productsHTML += `<div class="product-container">
 					<div class="product-image-container">
 						<img class="product-image" src="${product.image}">
 					</div>
@@ -15,8 +15,8 @@ products.forEach((product) => {
 
 					<div class="product-rating-container">
 						<img class="product-rating-stars" src="images/ratings/rating-${
-							product.rating.stars * 10
-						}.png">
+              product.rating.stars * 10
+            }.png">
 						<div class="product-rating-count link-primary">${product.rating.count}</div>
 					</div>
 
@@ -45,8 +45,8 @@ products.forEach((product) => {
 					</div>
 
 					<button class="add-to-cart-button button-primary js-add-to-cart" data-product-id='${
-						product.id
-					}'>
+            product.id
+          }'>
           Add to Cart
           </button>
           </div>`;
@@ -55,30 +55,32 @@ products.forEach((product) => {
 document.querySelector(".js-products-grid").innerHTML = productsHTML;
 
 function updateCartQuantity() {
-	const cartQuantity = calculateCartQuantity();
+  const cartQuantity = calculateCartQuantity();
 
-	document.querySelector(".js-cart-quantity").innerHTML = cartQuantity;
+  document.querySelector(".js-cart-quantity").innerHTML = cartQuantity;
 }
+
+updateCartQuantity();
 document.querySelectorAll(".js-add-to-cart").forEach((button) => {
-	button.addEventListener("click", () => {
-		const { productId } = button.dataset;
-		addToCart(productId);
-		updateCartQuantity();
+  button.addEventListener("click", () => {
+    const { productId } = button.dataset;
+    addToCart(productId);
+    updateCartQuantity();
 
-		const addedMessage = document.querySelector(
-			`.js-added-to-cart-${productId}`
-		);
-		let addedMessageTimeoutId;
+    const addedMessage = document.querySelector(
+      `.js-added-to-cart-${productId}`
+    );
+    let addedMessageTimeoutId;
 
-		addedMessage.classList.add("added-to-cart-visible");
-		setTimeout(() => {
-			if (addedMessageTimeoutId) {
-				clearTimeout(addedMessageTimeoutId);
-			}
-			const timeoutId = setTimeout(() => {
-				addedMessage.classList.remove("added-to-cart-visible");
-			}, 2000);
-			addedMessageTimeoutId = timeoutId;
-		});
-	});
+    addedMessage.classList.add("added-to-cart-visible");
+    setTimeout(() => {
+      if (addedMessageTimeoutId) {
+        clearTimeout(addedMessageTimeoutId);
+      }
+      const timeoutId = setTimeout(() => {
+        addedMessage.classList.remove("added-to-cart-visible");
+      }, 2000);
+      addedMessageTimeoutId = timeoutId;
+    });
+  });
 });
